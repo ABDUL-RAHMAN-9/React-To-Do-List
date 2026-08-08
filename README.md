@@ -1,78 +1,40 @@
-# Focus. | 2026 Task Orchestration Environment
-
-<p align="center">
-  <strong>A premium, high-performance productivity dashboard engineered for the modern professional.</strong>
-</p>
-
-<p align="center">
-  Focus. is a minimalist workspace built with React 18 and Tailwind CSS, designed to reduce cognitive load while providing a seamless, high-density task management experience.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/React%2018-Framework-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/Tailwind%20CSS%204-Styling-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind" />
-  <img src="https://img.shields.io/badge/Vite-Build%20Tool-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Lucide-Iconography-F59E0B?style=for-the-badge&logo=lucide&logoColor=white" alt="Lucide" />
-  <img src="https://img.shields.io/badge/Local%20Storage-Persistence-success?style=for-the-badge" alt="Storage" />
-</p>
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Visual Interface](#visual-interface)
-- [Design Philosophy](#design-philosophy)
-- [Core Functionalities](#core-functionalities)
-- [System Architecture](#system-architecture)
-- [Repository Layout](#repository-layout)
-- [Technical Stack](#technical-stack)
-- [Local Setup](#local-setup)
-- [License](#license)
-- [Author](#author)
+# Focus. | Task Management Dashboard
 
 ## Overview
 
-**Focus.** is an engineered response to the "Digital Noise" of standard productivity tools. In an era of notification-heavy applications, Focus. provides a **Zero-Distraction Control Plane** for task management. 
+**Focus.** is a simple task management dashboard built to make keeping track of daily work easier. I wanted to build something that feels clean and focused without adding unnecessary features or complexity.
 
-By leveraging a "Glassmorphism" visual language and a real-time reactive engine, Focus. allows senior engineers and architects to orchestrate high-priority workflows with surgical precision.
+You can add tasks, set priorities, search through them, move them around, and switch between grid and list views. Your tasks are also saved locally, so they remain available when you come back to the app.
 
-## Visual Interface
+## Features
 
-<p align="center">
-  <img width="100%" alt="Focus Dashboard Preview" src="https://github.com/user-attachments/assets/8212102d-d5c8-4127-b082-c389c5c402d1" />
-</p>
+### Task Management
 
-## Design Philosophy
+- Add new tasks quickly using the keyboard.
+- Mark tasks as completed.
+- Move tasks up or down to change their order.
+- Automatically save the date when a task is created.
+- Keep your task list available between sessions using browser storage.
 
-Focus. moves away from the "Generic List" and toward a **"Productivity HUD (Heads-Up Display)"**:
+### Search & Filtering
 
-- **Glassmorphism Logic:** Utilizing `backdrop-blur` and `z-index` layering to create depth and focus without visual clutter.
-- **Perceptual Fluidity:** Micro-animations and hover states provide tactile feedback, ensuring the interface feels responsive and alive.
-- **Deterministic UI:** A "Zinc" palette with "Indigo" accents reduces ocular fatigue during high-density data management.
+- Search through tasks as you type.
+- Quickly find a specific task without scrolling through the entire list.
+- Filter the workspace based on the current task data.
 
-## Core Functionalities
+### Dashboard
 
-### Task Control Engine
-- **Smart-Injection:** Task initialization via `Enter` key synchronization and automatic focus-selection.
-- **Priority Migration:** Native `moveTask` logic allowing for manual reordering of the execution queue (Move tasks Up/Down).
-- **Temporal Tracking:** Automated creation-date stamping for historical audit trails.
+- See the total number of tasks at a glance.
+- Track how many tasks have been completed.
+- Switch between **Grid** and **List** views depending on how you prefer to work.
 
-### Dashboard Intelligence
-- **Real-Time Filtering:** Dynamic character-matching across the entire task registry for sub-10ms discovery.
-- **Productivity Telemetry:** A top-level HUD displaying total task volume vs. completion efficiency index.
-- **Dynamic Layouts:** Instant switching between high-density **Grid** views and streamlined **List** views.
+## Interface
 
-## System Architecture
+The interface uses a dark, glass-inspired design with subtle animations and spacing to keep the workspace easy to scan.
 
-### Data Persistence Pipeline
+The goal wasn't to add visual effects everywhere, but to create a UI that feels responsive while keeping the tasks themselves as the main focus.
 
-```mermaid
-flowchart LR
-  A["User Interaction"] --> B["React State Mutation"]
-  B --> C["useEffect Observer"]
-  C --> D["JSON Serialization"]
-  D --> E["Browser LocalStorage Sync"]
-  E -.->|On Hydration| F["UI State Restoration"]
-```
+----
 
 ### Component Logic
 
@@ -98,48 +60,42 @@ flowchart TD
   Order --> Store
 ```
 
-## Repository Layout
+## Project Structure
 
 ```text
 focus-workspace/
 ├── src/
-│   ├── components/        # UI Atoms & Lucide Icon Integration
-│   ├── App.jsx            # Main Layout Orchestrator
-│   ├── ToDoList.jsx       # Core Logic Engine (The Workspace)
-│   ├── index.css          # Tailwind Directives & Glassmorphism Tokens
-│   └── main.jsx           # Entry Point & Hydration
-├── public/                # Branding & Static Assets
-├── .gitignore             # Exclusion Definitions
-├── package.json           # Dependency Manifest
-├── tailwind.config.js     # Custom Zinc/Indigo Design System
-└── vite.config.js         # Build Optimization & HMR Setup
+│   ├── components/        # Reusable UI components
+│   ├── App.jsx            # Main application layout
+│   ├── ToDoList.jsx       # Task management logic
+│   ├── index.css          # Global styles
+│   └── main.jsx           # Application entry point
+├── public/                # Static assets
+├── .gitignore
+├── package.json
+├── tailwind.config.js
+└── vite.config.js
 ```
 
-## Technical Stack
+## Tech Stack
 
-- **Framework:** React 18 (Functional Component Architecture)
-- **Styling:** Tailwind CSS (Glassmorphism & Backdrop Filters)
-- **State:** React Hooks (useState, useEffect)
-- **Iconography:** Lucide React (Scalable Vector Library)
-- **Build Tool:** Vite (High-Speed Development & Bundling)
-- **Storage:** Web Storage API (JSON Persistence Layer)
+- **React 18** — UI and component architecture
+- **Tailwind CSS** — Styling and responsive layout
+- **React Hooks** — State and application logic
+- **Lucide React** — Icons
+- **Vite** — Development and build tooling
+- **LocalStorage** — Client-side task persistence
 
-## Local Setup
+## Getting Started
 
-### 1. Clone the Environment
-Copy the repository to your local machine:
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/abdul-rahman-0x/React-To-Do-List.git
+git clone https://github.com/abdul-rahman-0x/todo-app.git
+cd todo-app
 ```
 
-### 2. Navigate to Directory
-
-```bash
-cd React-To-Do-List
-```
-
-### 3. Install Dependencies
+### 2. Install dependencies
 
 Execute the package manager handshake:
 
@@ -147,24 +103,21 @@ Execute the package manager handshake:
 npm install
 ```
 
-### 4. Launch Development Server
+### 3. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Access the dashboard at `http://localhost:5173`
+The application will be available at: `http://localhost:5173`
 
 ## License
 
-This project is open-source and available under the **MIT License**. Feel free to use, modify, and distribute it as per the license guidelines.
+This project is open-source and available under the **MIT License**.
 
 ## Author
 
 Built by **[Abdul Rahman](https://github.com/abdul-rahman-0x)**  
-
-
-
 
 
 
